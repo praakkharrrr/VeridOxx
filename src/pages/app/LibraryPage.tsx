@@ -268,8 +268,8 @@ export function LibraryPage() {
           <h3 className="text-sm font-extrabold text-ink-900">Recent Bulk Exports (Signed Links)</h3>
           <div className="mt-3 space-y-2">
             {exportsList.map((ex) => (
-              <div key={ex.id} className="flex items-center justify-between rounded-xl bg-cream-50 px-4 py-2.5 text-xs">
-                <span className="font-mono font-bold uppercase">{ex.export_type} · {ex.certificate_count} certs · {ex.status}</span>
+              <div key={ex.id} className="flex flex-col gap-1.5 rounded-xl bg-cream-50 px-4 py-2.5 text-xs sm:flex-row sm:items-center sm:justify-between">
+                <span className="font-mono font-bold uppercase break-words">{ex.export_type} · {ex.certificate_count} certs · {ex.status}</span>
                 {ex.download_url ? (
                   <a href={ex.download_url} className="font-bold text-gold-700 hover:underline">
                     Download ↗

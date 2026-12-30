@@ -44,6 +44,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -54,6 +55,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -172,6 +174,12 @@ body {
     outline: none;
     border-color: var(--color-gold-500);
     box-shadow: 0 0 0 4px rgba(249, 195, 91, 0.28);
+  }
+
+  @media (max-width: 639px) {
+    .field {
+      font-size: 16px;
+    }
   }
 
   .field-error {
