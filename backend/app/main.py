@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 import logging
+import os
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -23,6 +24,16 @@ from .routers import (
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 logger = logging.getLogger("owliflow")
+
+_sentry_dsn = os.getenv("SENTRY_DSN", "").strip()
+if _sentry_dsn:
+    try:
+        import sentry_sdk
+
+        sentry_sdk.init(dsn=_sentry_dsn, environment=settings.app_env, traces_sample_rate=0.1)
+        logger.info("Sentry monitoring enabled")
+    except Exception as _exc:
+        logger.warning("Sentry DSN set but SDK init skipped: %s", _exc)
 
 
 @asynccontextmanager

@@ -1,0 +1,7 @@
+# Production extras (PostgreSQL, Cloudflare R2 / S3, Redis/Celery, Razorpay, Sentry)
+-r requirements.txt
+psycopg[binary]>=3.2.0
+boto3>=1.35.0
+celery[redis]>=5.4.0
+razorpay>=1.4.2
+sentry-sdk[fastapi]>=2.18.0
