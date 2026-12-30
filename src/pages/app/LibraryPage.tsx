@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Download, FolderArchive, Loader2, RefreshCw, ShieldX } from 'lucide-react';
 import { apiRequest, ApiError, downloadFile } from '../../lib/api';
 
@@ -19,6 +19,7 @@ interface ExportItem {
   status: string;
   certificate_count: number;
   download_url: string | null;
+  error_message?: string | null;
 }
 
 export function LibraryPage() {
@@ -27,7 +28,10 @@ export function LibraryPage() {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [loading, setLoading] = useState(true);
+  const [exportingType, setExportingType] = useState<'zip' | 'combined_pdf' | null>(null);
+  const [exportNotice, setExportNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const pollTimerRef = useRef<number | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -49,14 +53,69 @@ export function LibraryPage() {
 
   useEffect(() => {
     load();
+    return () => {
+      if (pollTimerRef.current) window.clearInterval(pollTimerRef.current);
+    };
   }, [load]);
 
   const startExport = async (type: 'zip' | 'combined_pdf') => {
-    await apiRequest('/api/certificates/exports', {
-      method: 'POST',
-      body: JSON.stringify({ export_type: type }),
-    });
-    window.setTimeout(load, 800);
+    if (exportingType) return;
+    setError(null);
+    setExportingType(type);
+    const label = type === 'zip' ? 'ZIP archive' : 'Combined PDF';
+    setExportNotice(`Preparing ${label}...`);
+    try {
+      const created = await apiRequest<{ id: string }>('/api/certificates/exports', {
+        method: 'POST',
+        body: JSON.stringify({ export_type: type }),
+      });
+
+      if (pollTimerRef.current) window.clearInterval(pollTimerRef.current);
+
+      const checkExport = async (): Promise<boolean> => {
+        const list = await apiRequest<ExportItem[]>('/api/certificates/exports/list');
+        setExportsList(list);
+        const match = list.find((item) => item.id === created.id);
+        if (!match) return false;
+        if (match.status === 'completed' && match.download_url) {
+          setExportNotice(`${label} ready (${match.certificate_count} certs). Downloading...`);
+          setExportingType(null);
+          const link = document.createElement('a');
+          link.href = match.download_url;
+          link.download = `owliflow-export-${match.id.slice(0, 8)}.${type === 'zip' ? 'zip' : 'pdf'}`;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          return true;
+        }
+        if (match.status === 'failed') {
+          setError(match.error_message || `${label} export failed.`);
+          setExportNotice(null);
+          setExportingType(null);
+          return true;
+        }
+        return false;
+      };
+
+      const doneImmediately = await checkExport();
+      if (!doneImmediately) {
+        pollTimerRef.current = window.setInterval(async () => {
+          try {
+            const done = await checkExport();
+            if (done && pollTimerRef.current) {
+              window.clearInterval(pollTimerRef.current);
+              pollTimerRef.current = null;
+            }
+          } catch {
+            // Keep polling on transient errors
+          }
+        }, 1000);
+      }
+    } catch (err) {
+      setError(err instanceof ApiError ? err.detail : `Failed to start ${label} export.`);
+      setExportNotice(null);
+      setExportingType(null);
+    }
   };
 
   const revoke = async (cert: CertItem) => {
@@ -89,20 +148,28 @@ export function LibraryPage() {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
+            disabled={exportingType !== null}
             onClick={() => startExport('zip')}
-            className="inline-flex items-center gap-1.5 rounded-full bg-ink-900 px-4 py-2 text-xs font-bold text-cream-50"
+            className="inline-flex items-center gap-1.5 rounded-full bg-ink-900 px-4 py-2 text-xs font-bold text-cream-50 disabled:opacity-60"
           >
-            <FolderArchive className="h-3.5 w-3.5" /> Export ZIP
+            {exportingType === 'zip' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <FolderArchive className="h-3.5 w-3.5" />}
+            {exportingType === 'zip' ? 'Exporting ZIP...' : 'Export ZIP'}
           </button>
           <button
             type="button"
+            disabled={exportingType !== null}
             onClick={() => startExport('combined_pdf')}
-            className="inline-flex items-center gap-1.5 rounded-full border border-ink-900/15 bg-white px-4 py-2 text-xs font-bold"
+            className="inline-flex items-center gap-1.5 rounded-full border border-ink-900/15 bg-white px-4 py-2 text-xs font-bold disabled:opacity-60"
           >
-            <Download className="h-3.5 w-3.5" /> Combined PDF
+            {exportingType === 'combined_pdf' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
+            {exportingType === 'combined_pdf' ? 'Building PDF...' : 'Combined PDF'}
           </button>
         </div>
       </div>
+
+      {exportNotice ? (
+        <div className="rounded-xl border border-gold-500/30 bg-gold-500/10 px-4 py-3 text-sm font-medium text-ink-900">{exportNotice}</div>
+      ) : null}
 
       {error ? (
         <div className="rounded-xl border border-berry-500/30 bg-berry-500/10 px-4 py-3 text-sm font-medium text-berry-600">{error}</div>

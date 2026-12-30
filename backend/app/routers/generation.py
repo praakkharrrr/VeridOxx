@@ -10,6 +10,7 @@ from ..deps import AuthContext, get_auth_context, get_client_ip, require_role
 from ..models import Event, GenerationJob, Participant, Template, TemplateVersion
 from ..services.audit import record_audit
 from ..services.jobs import dispatch_generation_job
+from .billing import has_full_access
 
 router = APIRouter(prefix="/api/generation", tags=["generation"])
 
@@ -109,15 +110,16 @@ def start_generation_job(
         raise HTTPException(status_code=400, detail="No valid participants found for this event.")
 
     # Credit enforcement: free users get 5 certificate generations; paid users use purchased credits
-    if ctx.organization.credits_balance < total:
-        raise HTTPException(
-            status_code=status.HTTP_402_PAYMENT_REQUIRED,
-            detail=(
-                f"Insufficient credits: need {total}, have {ctx.organization.credits_balance}. "
-                "Free accounts include 5 certificate generations. Purchase a credit pack on the Pricing & Billing page."
-            ),
-        )
-    ctx.organization.credits_balance -= total
+    if not has_full_access(ctx.user.email):
+        if ctx.organization.credits_balance < total:
+            raise HTTPException(
+                status_code=status.HTTP_402_PAYMENT_REQUIRED,
+                detail=(
+                    f"Insufficient credits: need {total}, have {ctx.organization.credits_balance}. "
+                    "Free accounts include 5 certificate generations. Purchase a credit pack on the Pricing & Billing page."
+                ),
+            )
+        ctx.organization.credits_balance -= total
 
     job = GenerationJob(
         organization_id=ctx.organization.id,

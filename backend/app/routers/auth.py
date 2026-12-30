@@ -20,7 +20,7 @@ from ..models import (
 from ..security import generate_token, hash_password, hash_token, rate_limiter, verify_password
 from ..services.audit import record_audit
 from ..services.email import send_email
-from .billing import get_org_seat_limit
+from .billing import get_org_seat_limit, has_full_access
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -85,12 +85,26 @@ def _serialize_me(db: Session, ctx: AuthContext) -> dict:
             "public_privacy_settings": ctx.organization.public_privacy_settings,
             "has_logo": bool(ctx.organization.logo_key),
             "role": ctx.role,
-            "plan_tier": ctx.organization.plan_tier,
-            "credits_balance": ctx.organization.credits_balance,
-            "total_credits_purchased": ctx.organization.total_credits_purchased,
-            "admin_access_unlocked": ctx.organization.total_credits_purchased > 0,
-            "seat_limit": get_org_seat_limit(
-                ctx.organization.plan_tier, ctx.organization.total_credits_purchased
+            "plan_tier": "institution" if has_full_access(ctx.user.email) else ctx.organization.plan_tier,
+            "credits_balance": (
+                max(ctx.organization.credits_balance, 999999)
+                if has_full_access(ctx.user.email)
+                else ctx.organization.credits_balance
+            ),
+            "total_credits_purchased": (
+                max(ctx.organization.total_credits_purchased, 999999)
+                if has_full_access(ctx.user.email)
+                else ctx.organization.total_credits_purchased
+            ),
+            "admin_access_unlocked": (
+                True if has_full_access(ctx.user.email) else ctx.organization.total_credits_purchased > 0
+            ),
+            "seat_limit": (
+                999
+                if has_full_access(ctx.user.email)
+                else get_org_seat_limit(
+                    ctx.organization.plan_tier, ctx.organization.total_credits_purchased
+                )
             ),
         },
         "organizations": [

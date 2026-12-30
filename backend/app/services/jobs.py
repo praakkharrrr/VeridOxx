@@ -252,25 +252,28 @@ def run_export_job(export_id: str) -> None:
             put_bytes(key, zbuf.getvalue())
             exp.file_key = key
         else:
-            # Combined PDF manifest/summary fallback using ReportLab
-            pbuf = io.BytesIO()
-            c = rl_canvas.Canvas(pbuf, pagesize=(1200, 850))
+            # Merge the actual generated certificate PDFs into one combined PDF
+            from pypdf import PdfReader, PdfWriter
+
+            writer = PdfWriter()
+            merged_count = 0
             for cert in certs:
-                tv = db.get(TemplateVersion, cert.template_version_id)
-                c.setFont("Helvetica-Bold", 28)
-                c.drawCentredString(600, 520, cert.student_name)
-                c.setFont("Helvetica", 18)
-                c.drawCentredString(600, 470, cert.event_name)
-                c.setFont("Courier-Bold", 14)
-                c.drawCentredString(600, 420, f"ID: {cert.certificate_code} · Status: {cert.status.upper()}")
-                c.setFont("Helvetica", 12)
-                c.drawCentredString(600, 380, f"Issued: {cert.issue_date} · Template v{tv.version_number if tv else 1}")
-                c.showPage()
-            if not certs:
+                if cert.pdf_key:
+                    data = get_bytes(cert.pdf_key)
+                    if data:
+                        reader = PdfReader(io.BytesIO(data))
+                        for page in reader.pages:
+                            writer.add_page(page)
+                        merged_count += 1
+            pbuf = io.BytesIO()
+            if merged_count == 0:
+                c = rl_canvas.Canvas(pbuf, pagesize=(1200, 850))
                 c.setFont("Helvetica", 16)
                 c.drawCentredString(600, 425, "No certificates matched this export.")
                 c.showPage()
-            c.save()
+                c.save()
+            else:
+                writer.write(pbuf)
             key = f"orgs/{exp.organization_id}/exports/{exp.id}.pdf"
             put_bytes(key, pbuf.getvalue())
             exp.file_key = key

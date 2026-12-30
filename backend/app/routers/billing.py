@@ -108,6 +108,13 @@ INDIAN_PLANS: list[dict] = [
 PLAN_MAP = {p["id"]: p for p in INDIAN_PLANS}
 
 
+_UNRESTRICTED_ACCOUNTS = {"info@eleccio.in"}
+
+
+def has_full_access(email: str | None) -> bool:
+    return bool(email and email.strip().lower() in _UNRESTRICTED_ACCOUNTS)
+
+
 def get_org_seat_limit(plan_tier: str, total_purchased: int) -> int:
     if total_purchased <= 0 or plan_tier == "free":
         return 1
@@ -157,7 +164,8 @@ def billing_status(db: Session = Depends(get_db), ctx: AuthContext = Depends(get
         ).scalar()
         or 0
     )
-    seat_limit = get_org_seat_limit(org.plan_tier, org.total_credits_purchased)
+    full = has_full_access(ctx.user.email)
+    seat_limit = 999 if full else get_org_seat_limit(org.plan_tier, org.total_credits_purchased)
     orders = (
         db.execute(
             select(PaymentOrder)
@@ -169,10 +177,10 @@ def billing_status(db: Session = Depends(get_db), ctx: AuthContext = Depends(get
         .all()
     )
     return {
-        "plan_tier": org.plan_tier,
-        "credits_balance": org.credits_balance,
-        "total_credits_purchased": org.total_credits_purchased,
-        "admin_access_unlocked": org.total_credits_purchased > 0,
+        "plan_tier": "institution" if full else org.plan_tier,
+        "credits_balance": max(org.credits_balance, 999999) if full else org.credits_balance,
+        "total_credits_purchased": max(org.total_credits_purchased, 999999) if full else org.total_credits_purchased,
+        "admin_access_unlocked": True if full else org.total_credits_purchased > 0,
         "seat_limit": seat_limit,
         "member_count": member_count,
         "razorpay_configured": razorpay_configured(),

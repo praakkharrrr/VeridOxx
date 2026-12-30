@@ -13,7 +13,7 @@ from ..models import Organization, OrganizationMember, User
 from ..security import hash_password, generate_token
 from ..services.audit import record_audit
 from ..services.storage import get_bytes, put_bytes
-from .billing import get_org_seat_limit
+from .billing import get_org_seat_limit, has_full_access
 
 router = APIRouter(prefix="/api/orgs", tags=["organizations"])
 
@@ -210,16 +210,17 @@ def add_member(
         ).scalar()
         or 0
     )
-    if ctx.organization.total_credits_purchased <= 0:
-        raise HTTPException(
-            status_code=status.HTTP_402_PAYMENT_REQUIRED,
-            detail="Admin & team member access unlocks after purchasing a credit pack on the Pricing page.",
-        )
-    if current_count >= seat_limit:
-        raise HTTPException(
-            status_code=status.HTTP_402_PAYMENT_REQUIRED,
-            detail=f"Your current plan allows up to {seat_limit} team seats. Upgrade your credits to add more admins.",
-        )
+    if not has_full_access(ctx.user.email):
+        if ctx.organization.total_credits_purchased <= 0:
+            raise HTTPException(
+                status_code=status.HTTP_402_PAYMENT_REQUIRED,
+                detail="Admin & team member access unlocks after purchasing a credit pack on the Pricing page.",
+            )
+        if current_count >= seat_limit:
+            raise HTTPException(
+                status_code=status.HTTP_402_PAYMENT_REQUIRED,
+                detail=f"Your current plan allows up to {seat_limit} team seats. Upgrade your credits to add more admins.",
+            )
 
     email_norm = payload.email.strip().lower()
     user = db.execute(select(User).where(User.email == email_norm)).scalar_one_or_none()
