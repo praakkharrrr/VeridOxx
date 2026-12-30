@@ -2,6 +2,11 @@
 
 **Certificate Automation. Simplified.**
 
+- **Live App (Vercel):** https://owliflow.vercel.app
+- **Backend API (Render):** https://owliflow.onrender.com
+- **API Docs (Swagger):** https://owliflow.onrender.com/docs
+- **Health Check:** https://owliflow.onrender.com/api/health
+
 Owliflow is a production-oriented, multi-tenant certificate automation SaaS built for colleges, hackathons, workshops, webinars, fests, competitions, training providers, and event organizers.
 
 > **Scope note:** Pricing, subscriptions, billing, payment gateways, and free/paid restrictions are intentionally excluded from this release.
