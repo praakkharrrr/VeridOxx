@@ -13,7 +13,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { apiRequest } from '../lib/api';
+import { apiRequest, ApiError } from '../lib/api';
 import { Button, Container, Eyebrow } from '../components/ui';
 
 interface VerifyResult {
@@ -184,8 +184,35 @@ export function Verify() {
     setCameraError(null);
     setResult(null);
 
+    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+    if (isPdf) {
+      setDecodingFile(true);
+      try {
+        const fd = new FormData();
+        fd.append('file', file);
+        const data = await apiRequest<VerifyResult>('/api/verify/pdf', {
+          method: 'POST',
+          body: fd,
+        });
+        setResult(data);
+        if (data.certificate_id) {
+          setQuery(data.certificate_id);
+          setParams({ id: data.certificate_id });
+        }
+      } catch (err) {
+        setError(
+          err instanceof ApiError
+            ? err.detail
+            : 'Could not verify the uploaded PDF. Please try another file or enter the certificate ID manually.',
+        );
+      } finally {
+        setDecodingFile(false);
+      }
+      return;
+    }
+
     if (!file.type.startsWith('image/')) {
-      setError('Please upload a PNG, JPG, or WebP image of the certificate or QR code.');
+      setError('Please upload a PDF certificate or a PNG, JPG, or WebP image.');
       return;
     }
 
@@ -296,17 +323,17 @@ export function Verify() {
                 ) : (
                   <Upload className="h-3.5 w-3.5 text-gold-700" />
                 )}
-                {decodingFile ? 'Scanning image…' : 'Upload Image / QR'}
+                {decodingFile ? 'Scanning file…' : 'Upload PDF / Image'}
                 <input
                   type="file"
-                  accept="image/png,image/jpeg,image/webp"
+                  accept="application/pdf,.pdf,image/png,image/jpeg,image/webp"
                   onChange={handleFileUpload}
                   className="hidden"
                 />
               </label>
 
               <span className="text-[11px] text-ink-900/45">
-                Supports live camera QR scan or PNG/JPG/WebP upload.
+                Supports live camera QR scan, PDF certificate, or PNG/JPG/WebP upload.
               </span>
             </div>
 

@@ -1,6 +1,9 @@
 from datetime import datetime, timezone
+import io
+import re
+from urllib.parse import parse_qs, urlparse
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -11,27 +14,28 @@ from ..security import hash_token
 
 router = APIRouter(prefix="/api/verify", tags=["verification"])
 
+_CERT_CODE_RE = re.compile(r"\bOLF-\d{4}-[A-Z0-9]{4,}\b", re.IGNORECASE)
+_MAX_PDF_BYTES = 15 * 1024 * 1024
 
-@router.get("")
-def verify_certificate(
+
+def _perform_verify(
+    db: Session,
     request: Request,
-    id: str | None = Query(default=None),
-    token: str | None = Query(default=None),
-    db: Session = Depends(get_db),
-):
+    *,
+    cert_id: str | None = None,
+    token: str | None = None,
+    method: str = "manual",
+) -> dict:
     cert: Certificate | None = None
-    method = "manual"
-    lookup_val = (id or token or "").strip()
+    lookup_val = (cert_id or token or "").strip()
 
     if token and token.strip():
-        method = "qr"
         th = hash_token(token.strip())
         vt = db.execute(select(VerificationToken).where(VerificationToken.token_hash == th)).scalar_one_or_none()
         if vt:
             cert = db.get(Certificate, vt.certificate_id)
-    elif id and id.strip():
-        method = "manual"
-        code = id.strip().upper()
+    elif cert_id and cert_id.strip():
+        code = cert_id.strip().upper()
         cert = db.execute(select(Certificate).where(Certificate.certificate_code == code)).scalar_one_or_none()
 
     if not cert:
@@ -104,3 +108,79 @@ def verify_certificate(
         "verification_count": scan_count,
         "method": method,
     }
+
+
+@router.get("")
+def verify_certificate(
+    request: Request,
+    id: str | None = Query(default=None),
+    token: str | None = Query(default=None),
+    db: Session = Depends(get_db),
+):
+    method = "qr" if (token and token.strip()) else "manual"
+    return _perform_verify(db, request, cert_id=id, token=token, method=method)
+
+
+@router.post("/pdf")
+async def verify_certificate_pdf(
+    request: Request,
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+):
+    filename = (file.filename or "").lower()
+    ctype = (file.content_type or "").lower()
+    if not filename.endswith(".pdf") and ctype != "application/pdf":
+        raise HTTPException(status_code=400, detail="Please upload a valid PDF file.")
+
+    data = await file.read()
+    if not data:
+        raise HTTPException(status_code=400, detail="The uploaded PDF is empty.")
+    if len(data) > _MAX_PDF_BYTES:
+        raise HTTPException(status_code=400, detail="PDF file is too large (max 15 MB).")
+
+    from pypdf import PdfReader
+
+    try:
+        reader = PdfReader(io.BytesIO(data))
+    except Exception:
+        raise HTTPException(status_code=400, detail="Could not parse the uploaded PDF file.")
+
+    found_token: str | None = None
+    found_id: str | None = None
+
+    for page in reader.pages:
+        # 1. Check link annotations for embedded verify URLs
+        annots = page.get("/Annots") or []
+        for ref in annots:
+            try:
+                obj = ref.get_object()
+                action = obj.get("/A") or {}
+                uri = str(action.get("/URI") or "")
+                if uri:
+                    parsed = urlparse(uri)
+                    qs = parse_qs(parsed.query)
+                    if qs.get("token"):
+                        found_token = qs["token"][0]
+                        break
+                    if qs.get("id"):
+                        found_id = qs["id"][0]
+                        break
+            except Exception:
+                continue
+        if found_token or found_id:
+            break
+
+        # 2. Extract page text and match certificate code (e.g. OLF-2026-XXXXXXXX)
+        text = page.extract_text() or ""
+        match = _CERT_CODE_RE.search(text)
+        if match:
+            found_id = match.group(0).upper()
+            break
+
+    if not found_token and not found_id:
+        raise HTTPException(
+            status_code=400,
+            detail="No Owliflow certificate ID or verification link was found in this PDF. Try uploading a PNG/JPG image of the QR code or enter the certificate ID manually.",
+        )
+
+    return _perform_verify(db, request, cert_id=found_id, token=found_token, method="pdf")
