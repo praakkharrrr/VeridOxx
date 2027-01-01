@@ -262,7 +262,7 @@ export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative scroll-mt-24 overflow-hidden bg-ink-900 py-24 text-cream-50 sm:py-28 lg:py-32"
+      className="relative scroll-mt-24 overflow-hidden bg-ink-900 py-16 text-cream-50 sm:py-20 lg:py-24"
     >
       <div className="pointer-events-none absolute inset-0 bg-grid-dark [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black_30%,transparent_100%)]" />
       <div className="pointer-events-none absolute -right-40 top-20 h-[420px] w-[420px] rounded-full bg-gold-500/10 blur-[130px]" />
@@ -281,7 +281,7 @@ export function HowItWorks() {
           />
         </Reveal>
 
-        <div ref={ref} className="mt-14 grid gap-8 lg:mt-16 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
+        <div ref={ref} className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:gap-10">
           {/* step list */}
           <div className="flex flex-col gap-3">
             {STEPS.map((step, i) => {
@@ -347,7 +347,7 @@ export function HowItWorks() {
           </div>
 
           {/* visual panel */}
-          <div className="relative min-h-[420px] overflow-hidden rounded-[26px] border border-white/10 bg-ink-850 p-5 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.7)] sm:p-7">
+          <div className="relative min-h-[380px] overflow-hidden rounded-[26px] border border-white/10 bg-ink-850 p-5 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.7)] sm:p-7">
             <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-40" />
             <AnimatePresence mode="wait">
               <motion.div
