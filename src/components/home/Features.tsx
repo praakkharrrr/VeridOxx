@@ -13,7 +13,7 @@ const VISUALS: Record<string, ReactNode> = {
 
 export function Features() {
   return (
-    <section id="features" className="relative scroll-mt-24 overflow-hidden bg-cream-50 py-16 sm:py-20 lg:py-24">
+    <section id="features" className="relative scroll-mt-24 overflow-hidden bg-cream-50 py-12 sm:py-14 lg:py-16">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-dots-light opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
 
       <Container className="relative">
@@ -30,7 +30,7 @@ export function Features() {
           />
         </Reveal>
 
-        <div className="mt-12 space-y-16 lg:mt-14 lg:space-y-20">
+        <div className="mt-10 space-y-12 lg:mt-12 lg:space-y-16">
           {FEATURES.map((f, i) => {
             const flipped = i % 2 === 1;
             return (
