@@ -62,7 +62,7 @@ export function CertificateMock() {
               {/* header */}
               <div className="flex flex-col items-center">
                 <div className="flex items-center gap-2">
-                  <OwlMark className="h-7 w-7" />
+                  <OwlMark tone="light" className="h-7 w-7" />
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-[#070c1a]">
                     VeridOxx
                   </span>

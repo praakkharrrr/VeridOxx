@@ -227,7 +227,7 @@ function StepThreeVisual() {
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[13px] font-semibold text-cream-50">Email delivered — Priya Sharma</p>
-          <p className="font-mono text-[10px] text-cream-100/45">OWL-2026-8F3K2A · 2s ago</p>
+          <p className="font-mono text-[10px] text-cream-100/45">VOX-2026-8F3K2A · 2s ago</p>
         </div>
         <span className="hidden shrink-0 rounded-full bg-verify-500/20 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-verify-300 sm:inline-flex">
           Delivered
