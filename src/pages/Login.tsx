@@ -38,8 +38,11 @@ export function Login() {
 
       <Container className="relative max-w-md">
         <div className="rounded-[30px] bg-cream-50 p-7 text-ink-900 shadow-lift sm:p-9">
+          <a href="https://www.eleccio.in/" target="_blank" rel="noreferrer" className="mb-4 inline-flex items-center">
+            <img src="/veridoxx-by-eleccio-dark.png" alt="VeridOxx by Eleccio" className="h-14 w-auto object-contain" />
+          </a>
           <Eyebrow>Welcome back</Eyebrow>
-          <h1 className="mt-3 font-display text-4xl leading-none text-ink-900">Sign in to Owliflow</h1>
+          <h1 className="mt-3 font-display text-4xl leading-none text-ink-900">Sign in to VeridOxx</h1>
           <p className="mt-2 text-sm text-ink-900/60">Manage events, templates, imports, and certificates.</p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">

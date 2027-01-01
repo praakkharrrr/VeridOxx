@@ -218,8 +218,8 @@ def signup(payload: SignupRequest, request: Request, response: Response, db: Ses
     verify_link = f"{settings.public_app_url}/verify-email?token={verify_raw}"
     email_res = send_email(
         to_email=user.email,
-        subject="Verify your Owliflow email address",
-        html_body=f"<p>Welcome to Owliflow, {user.full_name}.</p><p><a href='{verify_link}'>Verify Email</a></p>",
+        subject="Verify your VeridOxx email address",
+        html_body=f"<p>Welcome to VeridOxx, {user.full_name}.</p><p><a href='{verify_link}'>Verify Email</a></p>",
     )
 
     _set_session_cookies(response, raw_sess)
@@ -358,7 +358,7 @@ def forgot_password(payload: ForgotPasswordRequest, request: Request, db: Sessio
         reset_link = f"{settings.public_app_url}/reset-password?token={raw}"
         res = send_email(
             to_email=user.email,
-            subject="Reset your Owliflow password",
+            subject="Reset your VeridOxx password",
             html_body=f"<p>Click below to reset your password:</p><p><a href='{reset_link}'>Reset Password</a></p>",
         )
         email_status = res.status

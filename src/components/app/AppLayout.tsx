@@ -139,6 +139,17 @@ export function AppLayout() {
         >
           <LogOut className="h-3.5 w-3.5" /> Sign out
         </button>
+        <a
+          href="https://www.eleccio.in/"
+          target="_blank"
+          rel="noreferrer"
+          className="mt-3 flex items-center justify-center gap-1.5 text-[10px] font-medium text-cream-100/45 transition hover:text-cream-100/80"
+        >
+          <span>by</span>
+          <span className="inline-flex items-center rounded bg-white px-1.5 py-0.5">
+            <img src="/eleccio-logo.jpg" alt="Eleccio" className="h-3 w-auto object-contain" />
+          </span>
+        </a>
       </div>
     </>
   );
@@ -150,8 +161,13 @@ export function AppLayout() {
         <div className="flex h-16 items-center gap-2.5 border-b border-white/10 px-5">
           <Link to="/" className="flex items-center gap-2.5">
             <OwlMark className="h-8 w-8" />
-            <span className="text-lg font-extrabold tracking-tight">
-              Owliflow<span className="text-gold-400">.</span>
+            <span className="leading-tight">
+              <span className="block text-lg font-extrabold tracking-tight">
+                VeridOxx<span className="text-gold-400">.</span>
+              </span>
+              <span className="block font-mono text-[9.5px] uppercase tracking-[0.16em] text-cream-100/50">
+                by Eleccio
+              </span>
             </span>
           </Link>
         </div>
@@ -172,7 +188,7 @@ export function AppLayout() {
               <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2">
                 <OwlMark className="h-7 w-7" />
                 <span className="text-base font-extrabold tracking-tight">
-                  Owliflow<span className="text-gold-400">.</span>
+                  VeridOxx<span className="text-gold-400">.</span>
                 </span>
               </Link>
               <button
@@ -203,7 +219,7 @@ export function AppLayout() {
               <Menu className="h-5 w-5" />
             </button>
             <Link to="/app" className="flex items-center gap-2 font-extrabold">
-              <OwlMark className="h-6 w-6" /> Owliflow
+              <OwlMark className="h-6 w-6" /> VeridOxx
             </Link>
           </div>
           <div className="flex items-center gap-2">

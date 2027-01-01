@@ -71,7 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setOrganizations(data.organizations);
     setEmailConfigured(data.email_provider_configured);
     if (data.session_token) {
-      window.localStorage.setItem('owliflow_token', data.session_token);
+      window.localStorage.setItem('veridox_token', data.session_token);
     }
   };
 
@@ -120,7 +120,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch {
       /* clear local state regardless */
     }
-    window.localStorage.removeItem('owliflow_token');
+    window.localStorage.removeItem('veridox_token');
     setUser(null);
     setOrg(null);
     setOrganizations([]);

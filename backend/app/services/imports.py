@@ -9,7 +9,7 @@ from openpyxl import load_workbook
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$")
 
-# Canonical Owliflow fields and header aliases for automatic mapping
+# Canonical VeridOxx fields and header aliases for automatic mapping
 FIELD_ALIASES: dict[str, list[str]] = {
     "student_name": [
         "student_name",
@@ -89,7 +89,7 @@ FIELD_ALIASES: dict[str, list[str]] = {
 
 
 def auto_map_headers(headers: list[str]) -> dict[str, str]:
-    """Maps source CSV/XLSX header names to canonical Owliflow field names."""
+    """Maps source CSV/XLSX header names to canonical VeridOxx field names."""
     mapping: dict[str, str] = {}
     used_targets: set[str] = set()
     for raw in headers:

@@ -107,7 +107,7 @@ export function StudioPage() {
     if (!tpl?.latest_version?.has_background) return;
     try {
       const headers = new Headers();
-      const tok = window.localStorage.getItem('owliflow_token');
+      const tok = window.localStorage.getItem('veridox_token');
       if (tok) headers.set('Authorization', `Bearer ${tok}`);
       const res = await fetch(
         `/api/templates/${tpl.id}/background?version_id=${encodeURIComponent(tpl.latest_version.id)}`,

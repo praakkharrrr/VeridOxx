@@ -94,7 +94,7 @@ export function Verify() {
       const data = await apiRequest<VerifyResult>(`/api/verify?${qs}`);
       setResult(data);
     } catch {
-      setError('Verification service is currently unreachable. Ensure the Owliflow API is running.');
+      setError('Verification service is currently unreachable. Ensure the VeridOxx API is running.');
     } finally {
       setLoading(false);
     }
@@ -278,7 +278,7 @@ export function Verify() {
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-cream-100/65 sm:text-lg">
             Enter a certificate ID, scan a QR code with your camera, or upload a certificate image. Validity is checked
-            directly against the live Owliflow database.
+            directly against the live VeridOxx database.
           </p>
         </Container>
       </section>
@@ -375,7 +375,7 @@ export function Verify() {
                       </span>
                       <div>
                         <p className="font-display text-3xl text-ink-900">Valid Certificate</p>
-                        <p className="text-xs text-ink-900/60">Verified directly against the live Owliflow registry.</p>
+                        <p className="text-xs text-ink-900/60">Verified directly against the live VeridOxx registry.</p>
                       </div>
                     </div>
                     <dl className="grid gap-4 p-6 sm:grid-cols-2 text-sm">

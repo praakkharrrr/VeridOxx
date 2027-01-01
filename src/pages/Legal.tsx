@@ -5,7 +5,7 @@ const SECTIONS: { id: string; title: string; body: string[] }[] = [
     id: 'privacy',
     title: 'Privacy policy',
     body: [
-      'Owliflow (“we”) processes only the data required to issue, deliver, and verify certificates: organizer account details, participant records uploaded by organizations, and verification access logs.',
+      'VeridOxx by Eleccio (“we”) processes only the data required to issue, deliver, and verify certificates: organizer account details, participant records uploaded by organizations, and verification access logs.',
       'We never sell personal data. Organizations retain full control over their participant records and can configure which fields are publicly visible on the verification page.',
       'QR codes contain opaque verification URLs — never raw private participant information. Verification tokens are stored as cryptographic hashes where applicable.',
       'Before production launch in India, review applicable Digital Personal Data Protection (DPDP) Act obligations including notice, consent, retention, and grievance redressal. This template is not a legal compliance certification.',
@@ -15,8 +15,8 @@ const SECTIONS: { id: string; title: string; body: string[] }[] = [
     id: 'terms',
     title: 'Terms of service',
     body: [
-      'By creating an organization workspace on Owliflow you agree to use the platform only for lawful credential issuance and that participant data was collected with appropriate authorization.',
-      'Verification of any Owliflow certificate relies on the live backend database status (Valid, Revoked, Expired, Suspended, or Not Found) at the time of checking.',
+      'By creating an organization workspace on VeridOxx you agree to use the platform only for lawful credential issuance and that participant data was collected with appropriate authorization.',
+      'Verification of any VeridOxx certificate relies on the live backend database status (Valid, Revoked, Expired, Suspended, or Not Found) at the time of checking.',
       'Authorized organization members (Owner, Admin, or Editor) may revoke or reissue certificates. All state changes are recorded in the organization audit log.',
     ],
   },
@@ -24,7 +24,7 @@ const SECTIONS: { id: string; title: string; body: string[] }[] = [
     id: 'security',
     title: 'Security overview',
     body: [
-      'Owliflow enforces backend RBAC permissions, strict organization-level tenant isolation, password hashing, HTTP-only session cookies, CSRF protection, rate limiting, and file type/size checks on uploads.',
+      'VeridOxx enforces backend RBAC permissions, strict organization-level tenant isolation, password hashing, HTTP-only session cookies, CSRF protection, rate limiting, and file type/size checks on uploads.',
       'All secrets are stored in environment variables. Integrations lacking credentials (such as Resend/SES email delivery) are marked pending rather than simulated.',
     ],
   },
@@ -32,7 +32,7 @@ const SECTIONS: { id: string; title: string; body: string[] }[] = [
     id: 'contact',
     title: 'Contact',
     body: [
-      'Questions about these policies or security reviews can be sent to hello@owliflow.app or via our contact page.',
+      'Questions about these policies or security reviews can be sent to info@eleccio.in or via our contact page.',
     ],
   },
 ];
@@ -50,8 +50,16 @@ export function Legal() {
             The fine print, <span className="text-gradient-gold italic">in plain English</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-cream-100/65">
-            Last updated 29 December 2026. These policies apply to every Owliflow organization, certificate, and
-            verification request.
+            Last updated 29 December 2026. These policies apply to every VeridOxx by{' '}
+            <a
+              href="https://www.eleccio.in/"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-gold-300 underline decoration-gold-400/50 underline-offset-4 hover:text-gold-200"
+            >
+              Eleccio
+            </a>{' '}
+            organization, certificate, and verification request.
           </p>
         </Container>
       </section>
@@ -79,10 +87,10 @@ export function Legal() {
                   Write to us for security documentation or data processing inquiries.
                 </p>
                 <a
-                  href="mailto:hello@owliflow.app"
+                  href="mailto:info@eleccio.in"
                   className="mt-3 inline-flex text-[13px] font-bold text-gold-700 underline decoration-gold-500/50 underline-offset-4 transition hover:text-ink-900"
                 >
-                  hello@owliflow.app
+                  info@eleccio.in
                 </a>
               </div>
             </aside>

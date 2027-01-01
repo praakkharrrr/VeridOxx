@@ -17,14 +17,26 @@ export function Hero() {
         <div className="grid items-center gap-16 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10 xl:gap-16">
           {/* copy */}
           <div>
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.05] py-1.5 pl-2 pr-4 backdrop-blur">
+            <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.05] py-1.5 pl-2 pr-4 backdrop-blur">
               <span className="relative flex h-6 w-6 items-center justify-center">
                 <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-verify-400/40" />
                 <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-verify-500/25 text-verify-300">
                   <BadgeCheck className="h-3.5 w-3.5" />
                 </span>
               </span>
-              <span className="text-[13px] font-medium text-cream-100/85">Built for colleges, hackathons &amp; event organizers</span>
+              <span className="text-[13px] font-medium text-cream-100/85">
+                <span className="font-bold text-cream-50">VeridOxx</span> by{' '}
+                <a
+                  href="https://www.eleccio.in/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-gold-300 underline decoration-gold-400/50 underline-offset-4 hover:text-gold-200"
+                >
+                  Eleccio
+                </a>
+                <span className="mx-1.5 text-cream-100/35">·</span>
+                Built for colleges, hackathons &amp; event organizers
+              </span>
             </div>
 
             <h1 className="mt-7 font-display text-[2.9rem] leading-[0.99] tracking-[-0.015em] sm:text-6xl lg:text-[4.35rem]">

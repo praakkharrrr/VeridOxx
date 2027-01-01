@@ -106,7 +106,7 @@ export function Studio() {
             .replace(/[^a-z0-9]+/gi, '-')
             .replace(/^-+|-+$/g, '') || 'recipient';
         a.href = url;
-        a.download = `Owlifi-Certificate-${slug}.png`;
+        a.download = `VeridOxx-Certificate-${slug}.png`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -134,7 +134,7 @@ export function Studio() {
             Design it. Generate it. <span className="text-gradient-gold italic">Verify it.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-cream-100/65 sm:text-lg">
-            This is a live demo of Owlifi&apos;s certificate engine. Edit the fields, pick a theme, and download a real,
+            This is a live demo of VeridOxx&apos;s certificate engine. Edit the fields, pick a theme, and download a real,
             QR-verifiable certificate — rendered right in your browser.
           </p>
         </Container>
@@ -282,7 +282,7 @@ export function Studio() {
 
                 <p className="mt-4 flex items-start gap-2 border-t border-ink-900/[0.07] pt-4 text-[12.5px] leading-relaxed text-ink-900/50">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-verify-600" />
-                  The QR code links to Owlifi&apos;s verifier with this certificate&apos;s details signed into the URL.
+                  The QR code links to VeridOxx&apos;s verifier with this certificate&apos;s details signed into the URL.
                   Download the PNG and scan it with your phone — or tap “Verify this certificate” — to see the full
                   verification flow.
                 </p>

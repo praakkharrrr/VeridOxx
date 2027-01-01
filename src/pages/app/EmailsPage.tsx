@@ -74,7 +74,7 @@ export function EmailsPage() {
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-gold-700" />
           <div>
             <p className="font-bold">Email provider pending credentials</p>
-            <p className="mt-0.5 text-xs text-ink-900/70">{status.note} Owliflow never fakes successful delivery.</p>
+            <p className="mt-0.5 text-xs text-ink-900/70">{status.note} VeridOxx never fakes successful delivery.</p>
           </div>
         </div>
       ) : null}

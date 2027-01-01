@@ -64,7 +64,7 @@ export function CertificateMock() {
                 <div className="flex items-center gap-2">
                   <OwlMark className="h-7 w-7" />
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-[#070c1a]">
-                    Owliflow
+                    VeridOxx
                   </span>
                 </div>
                 <p className="mt-3 font-mono text-[9px] font-medium uppercase tracking-[0.26em] text-[#a86a08] sm:text-[10px]">
@@ -145,7 +145,7 @@ export function CertificateMock() {
               <BadgeCheck className="h-4 w-4" />
             </span>
             <div className="text-left">
-              <p className="text-[12px] font-bold leading-tight text-cream-50">Verified by Owliflow</p>
+              <p className="text-[12px] font-bold leading-tight text-cream-50">Verified by VeridOxx</p>
               <p className="font-mono text-[10px] text-cream-100/50">Live database check</p>
             </div>
           </div>

@@ -22,7 +22,7 @@ export function FAQ() {
               <p className="mt-1.5 text-sm leading-relaxed text-ink-900/60">
                 Our team is here to help. Reach out and we&apos;ll get back to you within 24 hours.
               </p>
-              <ButtonLink href="mailto:hello@owlifi.com" variant="dark" size="sm" className="mt-4" withArrow>
+              <ButtonLink href="mailto:info@eleccio.in" variant="dark" size="sm" className="mt-4" withArrow>
                 Contact us
               </ButtonLink>
             </div>

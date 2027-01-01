@@ -8,7 +8,7 @@ import zipfile
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 os.environ["APP_ENV"] = "test"
-_tmp_dir = tempfile.mkdtemp(prefix="owliflow_test_")
+_tmp_dir = tempfile.mkdtemp(prefix="veridox_test_")
 os.environ["DATABASE_URL"] = f"sqlite:///{os.path.join(_tmp_dir, 'test.db').replace(os.sep, '/')}"
 os.environ["LOCAL_STORAGE_DIR"] = os.path.join(_tmp_dir, "storage")
 os.environ["EMAIL_PROVIDER"] = "none"

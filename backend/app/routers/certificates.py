@@ -389,5 +389,5 @@ def download_export(
     return Response(
         content=data,
         media_type=media,
-        headers={"Content-Disposition": f'attachment; filename="owliflow-export-{exp.id[:8]}.{ext}"'},
+        headers={"Content-Disposition": f'attachment; filename="veridox-export-{exp.id[:8]}.{ext}"'},
     )

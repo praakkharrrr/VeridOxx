@@ -32,7 +32,7 @@ from .audit import record_audit
 from .pdf_engine import render_certificate_pdf
 from .storage import get_bytes, put_bytes
 
-_executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="owliflow-worker")
+_executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="veridox-worker")
 
 
 def dispatch_generation_job(job_id: str, sync: bool = False) -> None:

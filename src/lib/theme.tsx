@@ -12,7 +12,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function getInitialTheme(): ThemeMode {
   try {
-    const saved = window.localStorage.getItem('owliflow_theme');
+    const saved = window.localStorage.getItem('veridox_theme');
     if (saved === 'light' || saved === 'dark') return saved;
   } catch {
     /* ignore storage errors */
@@ -31,7 +31,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       root.classList.remove('dark');
     }
     try {
-      window.localStorage.setItem('owliflow_theme', theme);
+      window.localStorage.setItem('veridox_theme', theme);
     } catch {
       /* ignore storage errors */
     }

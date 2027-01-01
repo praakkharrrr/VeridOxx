@@ -80,7 +80,7 @@ export const FEATURES: FeatureBlock[] = [
     eyebrow: 'Certificate Studio',
     title: 'Professional certificates your participants will',
     titleAccent: 'share',
-    body: 'Upload your existing PDF/PNG/JPG background or design from scratch using Owliflow’s drag-and-drop visual editor with dynamic placeholders and version history.',
+    body: 'Upload your existing PDF/PNG/JPG background or design from scratch using VeridOxx’s drag-and-drop visual editor with dynamic placeholders and version history.',
     bullets: [
       'Upload templates or drag-and-drop design',
       '9 dynamic fields + QR code placement',
@@ -277,7 +277,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      'Having separate template versions for winners, speakers, and participants inside Owliflow made our annual hackathon wrap-up effortless.',
+      'Having separate template versions for winners, speakers, and participants inside VeridOxx made our annual hackathon wrap-up effortless.',
     name: 'Arjun Mehta',
     role: 'Lead Organizer, HackFest',
     initials: 'AM',
@@ -317,10 +317,10 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'How does bulk generation handle 10,000+ participants?',
-    a: 'Large batches are never generated synchronously inside an HTTP request. Owliflow queues generation jobs in background workers with progress tracking, error reporting, idempotency, retries, and safe cancellation.',
+    a: 'Large batches are never generated synchronously inside an HTTP request. VeridOxx queues generation jobs in background workers with progress tracking, error reporting, idempotency, retries, and safe cancellation.',
   },
   {
-    q: 'Does Owliflow silently discard invalid CSV or XLSX rows?',
+    q: 'Does VeridOxx silently discard invalid CSV or XLSX rows?',
     a: 'Never. Every import reports valid, invalid, duplicate, and total record counts. You can inspect validation errors and download an error report before generating certificates.',
   },
   {
@@ -329,7 +329,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'How does email delivery work when credentials are not configured?',
-    a: 'Owliflow supports Resend and Amazon SES. It never fakes successful email delivery — if SMTP/API credentials are missing, email jobs are explicitly recorded as pending configuration.',
+    a: 'VeridOxx supports Resend and Amazon SES. It never fakes successful email delivery — if SMTP/API credentials are missing, email jobs are explicitly recorded as pending configuration.',
   },
 ];
 
