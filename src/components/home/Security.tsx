@@ -15,7 +15,7 @@ const STRIP = ['AES-256 at rest', 'TLS 1.3 in transit', 'Ed25519 signatures', 'S
 
 export function Security() {
   return (
-    <section id="security" className="relative scroll-mt-24 overflow-hidden bg-ink-900 py-24 text-cream-50 sm:py-28 lg:py-32">
+    <section id="security" className="relative scroll-mt-[68px] overflow-hidden bg-ink-900 py-24 text-cream-50 sm:py-28 lg:py-32">
       <div className="pointer-events-none absolute inset-0 bg-grid-dark [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black_30%,transparent_100%)]" />
       <div className="pointer-events-none absolute -left-40 top-1/3 h-[420px] w-[420px] rounded-full bg-ink-500/30 blur-[130px]" />
       <div className="pointer-events-none absolute -right-32 bottom-0 h-[360px] w-[360px] rounded-full bg-gold-500/10 blur-[120px]" />

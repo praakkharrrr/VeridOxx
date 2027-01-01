@@ -10,7 +10,7 @@ export function StatsBand() {
             <Reveal
               key={s.label}
               delay={i * 0.08}
-              className={`px-2 py-10 sm:px-7 sm:py-14 ${
+              className={`px-2 py-7 sm:px-7 sm:py-9 ${
                 i % 2 === 1 ? 'border-l border-ink-900/[0.08]' : i > 0 ? 'lg:border-l lg:border-ink-900/[0.08]' : ''
               } ${i >= 2 ? 'border-t border-ink-900/[0.08] lg:border-t-0' : ''}`}
             >

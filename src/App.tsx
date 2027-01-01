@@ -34,7 +34,10 @@ function ScrollManager() {
       const id = decodeURIComponent(hash.slice(1));
       const t = window.setTimeout(() => {
         const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY - 68;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        }
       }, 90);
       return () => window.clearTimeout(t);
     }

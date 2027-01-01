@@ -4,7 +4,7 @@ import { ButtonLink, Container, Reveal, SectionHeading } from '../ui';
 
 export function FAQ() {
   return (
-    <section id="faq" className="relative scroll-mt-24 bg-cream-50 pb-24 pt-4 sm:pb-28 lg:pb-32">
+    <section id="faq" className="relative scroll-mt-[68px] bg-cream-50 pb-24 pt-4 sm:pb-28 lg:pb-32">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <Reveal>
