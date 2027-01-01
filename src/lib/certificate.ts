@@ -158,7 +158,7 @@ export function generateCertId(): string {
   }
   let s = '';
   for (let i = 0; i < arr.length; i++) s += ID_ALPHABET[arr[i] % ID_ALPHABET.length];
-  return `OWL-2026-${s}`;
+  return `VOX-2026-${s}`;
 }
 
 export function todayIso(): string {
@@ -278,7 +278,7 @@ export function pseudoScans(id: string): number {
 
 export const SAMPLE_CERTS: SampleCert[] = [
   {
-    id: 'OWL-2026-8F3K2A',
+    id: 'VOX-2026-8F3K2A',
     name: 'Priya Sharma',
     event: 'Full-Stack Web Development — Cohort 12',
     achievement: 'for completing 480 hours of coursework and a capstone project with distinction',
@@ -291,7 +291,7 @@ export const SAMPLE_CERTS: SampleCert[] = [
     scans: 128,
   },
   {
-    id: 'OWL-2026-Q7M4Z1',
+    id: 'VOX-2026-Q7M4Z1',
     name: 'Arjun Mehta',
     event: 'HackWithIndia 2026 — Best AI Track',
     achievement: 'for building the winning AI-powered accessibility assistant in 36 hours',
@@ -304,7 +304,7 @@ export const SAMPLE_CERTS: SampleCert[] = [
     scans: 342,
   },
   {
-    id: 'OWL-2026-D2X9C5',
+    id: 'VOX-2026-D2X9C5',
     name: 'Daniel Okafor',
     event: 'Security Awareness & Compliance 2026',
     achievement: 'for completing all eight modules with a score of 96%',

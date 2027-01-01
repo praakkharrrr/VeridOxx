@@ -3,17 +3,18 @@ import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { BadgeCheck, Check, FileSpreadsheet, Loader2, RotateCcw, ScanLine } from 'lucide-react';
 import { CERT_THEMES, SAMPLE_CERTS, THEME_LIST, formatCertDate, type ThemeId } from '../../lib/certificate';
 import { useQrDataUrl } from '../../lib/hooks';
+import { OwlMark } from '../Logo';
 
 /* ================================================================
  *  Demo 1 — live batch generation console
  * ================================================================ */
 
 const BATCH_ROWS = [
-  { name: 'Priya Sharma', id: 'OWL-2026-8F3K2A', at: 4, color: '#F9C35B' },
-  { name: 'Arjun Mehta', id: 'OWL-2026-Q7M4Z1', at: 22, color: '#8B95F5' },
-  { name: 'Sara Iqbal', id: 'OWL-2026-H4N8V2', at: 42, color: '#5BC492' },
-  { name: 'Daniel Okafor', id: 'OWL-2026-D2X9C5', at: 62, color: '#F08CA0' },
-  { name: 'Mei Lin Chen', id: 'OWL-2026-T6R3B7', at: 82, color: '#F9C35B' },
+  { name: 'Priya Sharma', id: 'VOX-2026-8F3K2A', at: 4, color: '#F9C35B' },
+  { name: 'Arjun Mehta', id: 'VOX-2026-Q7M4Z1', at: 22, color: '#8B95F5' },
+  { name: 'Sara Iqbal', id: 'VOX-2026-H4N8V2', at: 42, color: '#5BC492' },
+  { name: 'Daniel Okafor', id: 'VOX-2026-D2X9C5', at: 62, color: '#F08CA0' },
+  { name: 'Mei Lin Chen', id: 'VOX-2026-T6R3B7', at: 82, color: '#F9C35B' },
 ];
 
 const BATCH_TOTAL = 1248;
@@ -308,13 +309,7 @@ export function DesignDemo() {
           >
             {/* header */}
             <div className="flex items-center gap-2">
-              <span
-                className="flex h-7 w-7 items-center justify-center gap-[3px] rounded-lg transition-colors duration-500"
-                style={{ backgroundColor: t.badgeBg }}
-              >
-                <span className="h-2 w-2 rounded-full transition-colors duration-500" style={{ backgroundColor: t.badgeFg }} />
-                <span className="h-2 w-2 rounded-full transition-colors duration-500" style={{ backgroundColor: t.badgeFg }} />
-              </span>
+              <OwlMark tone="light" className="h-6 w-6" />
               <span
                 className="font-mono text-[9px] font-semibold uppercase tracking-[0.28em] transition-colors duration-500"
                 style={{ color: t.ink }}
