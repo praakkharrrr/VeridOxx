@@ -13,7 +13,7 @@ const VISUALS: Record<string, ReactNode> = {
 
 export function Features() {
   return (
-    <section id="features" className="relative scroll-mt-24 overflow-hidden bg-cream-50 py-12 sm:py-14 lg:py-16">
+    <section id="features" className="relative scroll-mt-[68px] overflow-hidden bg-cream-50 py-12 sm:py-14 lg:py-16">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-dots-light opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
 
       <Container className="relative">

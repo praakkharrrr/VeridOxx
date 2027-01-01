@@ -22,7 +22,7 @@ export function UseCases() {
   const uc = USE_CASES[active];
 
   return (
-    <section id="use-cases" className="relative scroll-mt-24 bg-cream-50 py-24 sm:py-28 lg:py-32">
+    <section id="use-cases" className="relative scroll-mt-[68px] bg-cream-50 py-24 sm:py-28 lg:py-32">
       <Container>
         <Reveal>
           <SectionHeading

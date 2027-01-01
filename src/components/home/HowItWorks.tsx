@@ -262,7 +262,7 @@ export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative scroll-mt-24 overflow-hidden bg-ink-900 py-12 text-cream-50 sm:py-14 lg:py-16"
+      className="relative scroll-mt-[68px] overflow-hidden bg-ink-900 py-12 text-cream-50 sm:py-14 lg:py-16"
     >
       <div className="pointer-events-none absolute inset-0 bg-grid-dark [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black_30%,transparent_100%)]" />
       <div className="pointer-events-none absolute -right-40 top-20 h-[420px] w-[420px] rounded-full bg-gold-500/10 blur-[130px]" />
