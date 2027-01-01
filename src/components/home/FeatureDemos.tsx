@@ -319,7 +319,7 @@ export function DesignDemo() {
                 className="font-mono text-[9px] font-semibold uppercase tracking-[0.28em] transition-colors duration-500"
                 style={{ color: t.ink }}
               >
-                Owlifi
+                VeridOxx
               </span>
             </div>
             <p

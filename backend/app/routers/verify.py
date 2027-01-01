@@ -180,7 +180,7 @@ async def verify_certificate_pdf(
     if not found_token and not found_id:
         raise HTTPException(
             status_code=400,
-            detail="No Owliflow certificate ID or verification link was found in this PDF. Try uploading a PNG/JPG image of the QR code or enter the certificate ID manually.",
+            detail="No VeridOxx certificate ID or verification link was found in this PDF. Try uploading a PNG/JPG image of the QR code or enter the certificate ID manually.",
         )
 
     return _perform_verify(db, request, cert_id=found_id, token=found_token, method="pdf")

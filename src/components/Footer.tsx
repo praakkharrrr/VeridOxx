@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Github, Linkedin, Twitter } from 'lucide-react';
-import { Logo } from './Logo';
+import { ArrowRight, Check, Github, Instagram, Linkedin } from 'lucide-react';
 import { Container } from './ui';
 
 interface FooterLink {
@@ -24,7 +23,8 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: 'Company',
     links: [
-      { label: 'About Owliflow', to: '/about' },
+      { label: 'About VeridOxx', to: '/about' },
+      { label: 'Eleccio ↗', href: 'https://www.eleccio.in/' },
       { label: 'Create account', to: '/signup' },
       { label: 'Log in', to: '/login' },
       { label: 'Contact us', to: '/contact' },
@@ -42,9 +42,9 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
 ];
 
 const SOCIALS = [
-  { label: 'Owliflow on X', href: 'https://x.com', icon: Twitter },
-  { label: 'Owliflow on LinkedIn', href: 'https://www.linkedin.com', icon: Linkedin },
-  { label: 'Owliflow on GitHub', href: 'https://github.com', icon: Github },
+  { label: 'Eleccio on Instagram', href: 'https://www.instagram.com/eleccio.in/', icon: Instagram },
+  { label: 'Eleccio on LinkedIn', href: 'https://www.linkedin.com/company/eleccio.in/home/', icon: Linkedin },
+  { label: 'VeridOxx on GitHub', href: 'https://github.com/praakkharrrr/VeridOxx', icon: Github },
 ];
 
 export function Footer() {
@@ -70,9 +70,23 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.35fr_1fr_1fr_1fr]">
           {/* brand */}
           <div className="max-w-sm">
-            <Logo />
+            <div className="flex flex-col items-start gap-4">
+              <a
+                href="https://www.eleccio.in/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center transition opacity-95 hover:opacity-100"
+                aria-label="VeridOxx by Eleccio"
+              >
+                <img
+                  src="/veridoxx-by-eleccio-light.png"
+                  alt="VeridOxx by Eleccio"
+                  className="h-24 w-auto object-contain"
+                />
+              </a>
+            </div>
             <p className="mt-5 text-[15px] leading-relaxed text-cream-100/60">
-              Certificate Automation. Simplified. Bulk generation, dynamic studio templates, QR verification, and email
+              VeridOxx by Eleccio — Certificate Automation. Simplified. Bulk generation, dynamic studio templates, QR verification, and email
               delivery — built for colleges, hackathons, and event organizers.
             </p>
 
@@ -158,7 +172,18 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/[0.08] py-6 text-[13px] text-cream-100/45 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Owliflow. All rights reserved.</p>
+          <p>
+            © 2026 VeridOxx by{' '}
+            <a
+              href="https://www.eleccio.in/"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-cream-100/75 underline decoration-gold-400/50 underline-offset-4 transition hover:text-gold-300"
+            >
+              Eleccio
+            </a>
+            . All rights reserved.
+          </p>
           <p className="font-mono text-[11px] uppercase tracking-[0.16em]">Issue · Verify · Trust</p>
         </div>
 

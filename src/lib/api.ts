@@ -19,11 +19,11 @@ export async function apiRequest<T>(
   options: RequestInit = {},
 ): Promise<T> {
   const headers = new Headers(options.headers || {});
-  const csrf = getCookie('owliflow_csrf');
+  const csrf = getCookie('veridox_csrf');
   if (csrf && !headers.has('X-CSRF-Token')) {
     headers.set('X-CSRF-Token', csrf);
   }
-  const token = window.localStorage.getItem('owliflow_token');
+  const token = window.localStorage.getItem('veridox_token');
   if (token && !headers.has('Authorization')) {
     headers.set('Authorization', `Bearer ${token}`);
   }
@@ -60,7 +60,7 @@ export async function apiRequest<T>(
 
 export async function downloadFile(path: string, filename: string): Promise<void> {
   const headers = new Headers();
-  const token = window.localStorage.getItem('owliflow_token');
+  const token = window.localStorage.getItem('veridox_token');
   if (token) headers.set('Authorization', `Bearer ${token}`);
   const res = await fetch(path, { headers, credentials: 'include' });
   if (!res.ok) {

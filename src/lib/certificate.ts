@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------ *
- *  Owlifi certificate engine
+ *  VeridOxx certificate engine
  *  - theme definitions shared by the canvas renderer and HTML previews
  *  - deterministic-ish ID generation
  *  - base64url payload encoding so a QR code can verify a certificate
@@ -127,7 +127,7 @@ export type CertPayloadInput = Omit<CertPayload, 'sig'>;
  * digest so that any edit to the payload is detected by the verifier.
  */
 function signPayload(p: CertPayloadInput): string {
-  const base = `${p.v}|${p.id}|${p.n}|${p.e}|${p.d}|${p.s}|${p.st}|${p.t}|owlifi-demo-key`;
+  const base = `${p.v}|${p.id}|${p.n}|${p.e}|${p.d}|${p.s}|${p.st}|${p.t}|veridox-demo-key`;
   let h1 = 2166136261;
   let h2 = 5381;
   for (let i = 0; i < base.length; i++) {
@@ -613,7 +613,7 @@ export async function drawCertificate(
   drawSpaced(ctx, 'VERIFIED', sealX, sealY + 28, 3, 'center');
   ctx.fillStyle = theme.muted;
   ctx.font = `500 8px ${mono}`;
-  drawSpaced(ctx, 'OWLIFI', sealX, sealY + 44, 2, 'center');
+  drawSpaced(ctx, 'VERIDOXX', sealX, sealY + 44, 2, 'center');
 
   /* 10 — date under seal */
   ctx.fillStyle = theme.muted;
@@ -693,5 +693,5 @@ export async function drawCertificate(
   /* 13 — footer microcopy */
   ctx.fillStyle = withAlpha(theme.muted, 0.85);
   ctx.font = `500 10px ${mono}`;
-  drawSpaced(ctx, 'VERIFY ANYTIME AT OWLIFI.COM/VERIFY  ·  ANCHORED ON IPFS', CERT_W / 2, 790, 1.6, 'center');
+  drawSpaced(ctx, 'VERIFY ANYTIME AT VERIDOXX.APP/VERIFY  ·  ANCHORED ON IPFS', CERT_W / 2, 790, 1.6, 'center');
 }

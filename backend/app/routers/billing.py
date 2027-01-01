@@ -25,7 +25,7 @@ INDIAN_PLANS: list[dict] = [
         "price_per_cert": "₹0",
         "admin_seats": 1,
         "admin_access": False,
-        "tagline": "Try Owliflow with 5 free certificate generations.",
+        "tagline": "Try VeridOxx with 5 free certificate generations.",
         "features": [
             "5 free certificate generations",
             "Public & student verification (free forever)",

@@ -30,7 +30,7 @@ const MILESTONES = [
   {
     year: '2024',
     title: 'The first batch',
-    text: 'Owliflow started as a focused build to eliminate manual spreadsheet certificate workflows for hackathons and college events.',
+    text: 'VeridOxx started as a focused build to eliminate manual spreadsheet certificate workflows for hackathons and college events.',
   },
   {
     year: '2025',
@@ -61,15 +61,33 @@ export function About() {
 
         <Container className="relative text-center">
           <Eyebrow tone="dark" className="justify-center">
-            About Owliflow
+            About VeridOxx by Eleccio
           </Eyebrow>
           <h1 className="mx-auto mt-5 max-w-4xl font-display text-[2.7rem] leading-[1.02] tracking-[-0.01em] sm:text-5xl lg:text-[4rem]">
             We make credentials <span className="text-gradient-gold italic">trustworthy</span> again.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-cream-100/65 sm:text-lg">
-            Owliflow is a certificate automation platform for colleges, hackathons, workshops, and training providers.
+            VeridOxx by{' '}
+            <a
+              href="https://www.eleccio.in/"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-gold-300 underline decoration-gold-400/50 underline-offset-4 hover:text-gold-200"
+            >
+              Eleccio
+            </a>{' '}
+            is a certificate automation platform for colleges, hackathons, workshops, and training providers.
             Turn validated participant sheets and versioned templates into verifiable PDFs at scale.
           </p>
+          <a
+            href="https://www.eleccio.in/"
+            target="_blank"
+            rel="noreferrer"
+            className="mx-auto mt-8 inline-flex items-center transition opacity-95 hover:opacity-100"
+            aria-label="VeridOxx by Eleccio"
+          >
+            <img src="/veridoxx-by-eleccio-light.png" alt="VeridOxx by Eleccio" className="h-20 w-auto object-contain" />
+          </a>
         </Container>
       </section>
 
@@ -89,7 +107,7 @@ export function About() {
                   step of an event that people had worked months on.
                 </p>
                 <p>
-                  We built Owliflow so that issuing a credential feels like the celebration it should be — clean import
+                  We built VeridOxx by Eleccio so that issuing a credential feels like the celebration it should be — clean import
                   validation, flexible template versioning, background generation, and QR verification backed by your
                   live database.
                 </p>
@@ -113,7 +131,7 @@ export function About() {
                 <div className="overflow-hidden rounded-[28px] border border-ink-900/10 shadow-lift">
                   <img
                     src="/images/team.jpg"
-                    alt="The Owlifi team planning a certificate program together"
+                    alt="The VeridOxx team planning a certificate program together"
                     className="aspect-[4/3] w-full object-cover"
                     loading="lazy"
                   />

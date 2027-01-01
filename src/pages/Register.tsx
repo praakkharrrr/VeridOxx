@@ -64,7 +64,7 @@ export function Register() {
       volume: form.volume,
     };
     try {
-      window.localStorage.setItem('owlifi_signup', JSON.stringify(data));
+      window.localStorage.setItem('veridox_signup', JSON.stringify(data));
     } catch {
       /* storage unavailable — ignore */
     }

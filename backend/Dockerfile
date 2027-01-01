@@ -10,8 +10,8 @@ RUN pip install --no-cache-dir -r requirements-prod.txt
 
 COPY app ./app
 
-RUN mkdir -p /app/storage && useradd -m owliflow && chown -R owliflow:owliflow /app
-USER owliflow
+RUN mkdir -p /app/storage && useradd -m veridox && chown -R veridox:veridox /app
+USER veridox
 
 EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

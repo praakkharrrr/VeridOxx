@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Check, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { Check, Globe, Mail, MapPin } from 'lucide-react';
 import { Button, Container, Eyebrow, Reveal } from '../components/ui';
 
 export function Contact() {
@@ -35,15 +35,24 @@ export function Contact() {
         <div className="pointer-events-none absolute -top-48 left-1/2 h-[540px] w-[900px] -translate-x-1/2 rounded-full bg-gold-500/[0.16] blur-[150px]" />
         <Container className="relative text-center">
           <Eyebrow tone="dark" className="justify-center">
-            Contact Owliflow
+            Contact VeridOxx by Eleccio
           </Eyebrow>
           <h1 className="mx-auto mt-5 max-w-3xl font-display text-[2.7rem] leading-[1.02] tracking-[-0.01em] sm:text-5xl lg:text-[3.9rem]">
-            Talk with our <span className="text-gradient-gold italic">engineering team</span>
+            Talk with the <span className="text-gradient-gold italic">Eleccio team</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-cream-100/65 sm:text-lg">
             Questions about bulk certificate generation, security reviews, institutional onboarding, or API access?
-            Reach out and we will respond promptly.
+            Reach out to Eleccio directly and we will respond promptly.
           </p>
+          <a
+            href="https://www.eleccio.in/"
+            target="_blank"
+            rel="noreferrer"
+            className="mx-auto mt-8 inline-flex items-center transition opacity-95 hover:opacity-100"
+            aria-label="VeridOxx by Eleccio"
+          >
+            <img src="/veridoxx-by-eleccio-light.png" alt="VeridOxx by Eleccio" className="h-20 w-auto object-contain" />
+          </a>
         </Container>
       </section>
 
@@ -57,28 +66,34 @@ export function Contact() {
                     <Mail className="h-5 w-5" />
                   </div>
                   <h2 className="mt-4 text-lg font-extrabold text-ink-900">Email</h2>
-                  <p className="mt-1 text-sm text-ink-900/60">For product questions and onboarding support.</p>
-                  <a href="mailto:hello@owliflow.app" className="mt-3 inline-block font-mono text-sm font-semibold text-gold-700 hover:underline">
-                    hello@owliflow.app
+                  <p className="mt-1 text-sm text-ink-900/60">Official email for product, onboarding, security, and general inquiries.</p>
+                  <a href="mailto:info@eleccio.in" className="mt-3 inline-block font-mono text-sm font-semibold text-gold-700 hover:underline">
+                    info@eleccio.in
                   </a>
                 </div>
                 <div className="rounded-[24px] border border-ink-900/10 bg-white p-6 shadow-card">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink-900 text-gold-300">
-                    <ShieldCheck className="h-5 w-5" />
+                    <Globe className="h-5 w-5" />
                   </div>
-                  <h2 className="mt-4 text-lg font-extrabold text-ink-900">Security &amp; Compliance</h2>
-                  <p className="mt-1 text-sm text-ink-900/60">Report vulnerabilities or request architecture documentation.</p>
-                  <a href="mailto:security@owliflow.app" className="mt-3 inline-block font-mono text-sm font-semibold text-gold-700 hover:underline">
-                    security@owliflow.app
+                  <h2 className="mt-4 text-lg font-extrabold text-ink-900">Website</h2>
+                  <p className="mt-1 text-sm text-ink-900/60">Learn more about Eleccio, events, and our builder ecosystem.</p>
+                  <a
+                    href="https://www.eleccio.in/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-3 inline-block font-mono text-sm font-semibold text-gold-700 hover:underline"
+                  >
+                    www.eleccio.in ↗
                   </a>
                 </div>
                 <div className="rounded-[24px] border border-ink-900/10 bg-white p-6 shadow-card">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink-900 text-gold-300">
                     <MapPin className="h-5 w-5" />
                   </div>
-                  <h2 className="mt-4 text-lg font-extrabold text-ink-900">Availability</h2>
-                  <p className="mt-1 text-sm text-ink-900/60">
-                    Built for colleges, hackathons, training providers, and event organizers worldwide.
+                  <h2 className="mt-4 text-lg font-extrabold text-ink-900">Registered Office</h2>
+                  <p className="mt-1 text-sm font-semibold text-ink-900/80">Eleccio Tech LLP</p>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-900/60">
+                    Plot No. 206, Private Flat No. 214, First Floor, Ishwar Apartments, Dwarka, New Delhi — 110078, India
                   </p>
                 </div>
               </div>
@@ -95,8 +110,8 @@ export function Contact() {
                     <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-900/60">
                       Thanks, {name}. Email delivery is pending SMTP/Resend configuration on this server, so your
                       inquiry has not been transmitted externally yet. You can also write directly to{' '}
-                      <a href="mailto:hello@owliflow.app" className="font-semibold text-gold-700 underline">
-                        hello@owliflow.app
+                      <a href="mailto:info@eleccio.in" className="font-semibold text-gold-700 underline">
+                        info@eleccio.in
                       </a>
                       .
                     </p>

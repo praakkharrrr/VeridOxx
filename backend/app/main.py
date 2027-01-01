@@ -23,7 +23,7 @@ from .routers import (
 )
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
-logger = logging.getLogger("owliflow")
+logger = logging.getLogger("veridox")
 
 _sentry_dsn = os.getenv("SENTRY_DSN", "").strip()
 if _sentry_dsn:
@@ -39,12 +39,12 @@ if _sentry_dsn:
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     init_db()
-    logger.info("Owliflow API initialized (env=%s)", settings.app_env)
+    logger.info("VeridOxx API initialized (env=%s)", settings.app_env)
     yield
 
 
 app = FastAPI(
-    title="Owliflow API",
+    title="VeridOxx API",
     description="Certificate Automation. Simplified.",
     version="1.0.0",
     lifespan=lifespan,
@@ -79,7 +79,7 @@ async def unhandled_exception_handler(_request: Request, exc: Exception):
 def health_check():
     return {
         "status": "ok",
-        "service": "owliflow-api",
+        "service": "veridox-api",
         "email_configured": settings.email_configured,
         "storage_backend": settings.storage_backend,
     }

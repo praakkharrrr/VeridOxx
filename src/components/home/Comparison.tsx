@@ -10,7 +10,7 @@ export function Comparison() {
       <Container>
         <Reveal>
           <SectionHeading
-            eyebrow="Why Owliflow"
+            eyebrow="Why VeridOxx"
             title={
               <>
                 Stop doing it <span className="italic text-gold-600">the hard way</span>
@@ -30,7 +30,7 @@ export function Comparison() {
                 </span>
                 <div>
                   <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-900/40">The old way</p>
-                  <h3 className="text-xl font-extrabold text-ink-900/70">Without Owliflow</h3>
+                  <h3 className="text-xl font-extrabold text-ink-900/70">Without VeridOxx</h3>
                 </div>
               </div>
               <ul className="mt-7 space-y-5">
@@ -62,8 +62,8 @@ export function Comparison() {
                   <OwlMark className="h-7 w-7" />
                 </span>
                 <div>
-                  <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-gold-300/80">The Owliflow way</p>
-                  <h3 className="text-xl font-extrabold">With Owliflow</h3>
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-gold-300/80">The VeridOxx way</p>
+                  <h3 className="text-xl font-extrabold">With VeridOxx</h3>
                 </div>
               </div>
               <ul className="relative mt-7 space-y-5">

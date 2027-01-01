@@ -281,7 +281,7 @@ def render_certificate_pdf(
         # Footer microcopy
         c.setFillColor(_hex(theme["muted"]))
         c.setFont("Courier", 9)
-        c.drawCentredString(w / 2, 72, "VERIFY ONLINE AT OWLIFLOW  ·  DATABASE-BACKED AUTHENTICITY")
+        c.drawCentredString(w / 2, 72, "VERIFY ONLINE AT VERIDOXX  ·  DATABASE-BACKED AUTHENTICITY")
 
     c.showPage()
     c.save()

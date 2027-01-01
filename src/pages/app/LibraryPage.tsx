@@ -82,7 +82,7 @@ export function LibraryPage() {
           setExportingType(null);
           const link = document.createElement('a');
           link.href = match.download_url;
-          link.download = `owliflow-export-${match.id.slice(0, 8)}.${type === 'zip' ? 'zip' : 'pdf'}`;
+          link.download = `veridox-export-${match.id.slice(0, 8)}.${type === 'zip' ? 'zip' : 'pdf'}`;
           document.body.appendChild(link);
           link.click();
           link.remove();

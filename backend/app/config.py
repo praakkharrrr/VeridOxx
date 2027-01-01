@@ -29,7 +29,7 @@ class Settings:
     app_secret_key: str = field(
         default_factory=lambda: os.getenv(
             "APP_SECRET_KEY",
-            "dev-only-secret-change-in-production-owliflow-2026-key",
+            "dev-only-secret-change-in-production-veridox-2026-key",
         )
     )
     public_app_url: str = field(
@@ -47,7 +47,7 @@ class Settings:
     )
     database_url: str = field(
         default_factory=lambda: os.getenv(
-            "DATABASE_URL", f"sqlite:///{(BASE_DIR / 'owliflow.db').as_posix()}"
+            "DATABASE_URL", f"sqlite:///{(BASE_DIR / 'veridox.db').as_posix()}"
         )
     )
     redis_url: str = field(default_factory=lambda: os.getenv("REDIS_URL", ""))
@@ -62,21 +62,21 @@ class Settings:
     email_provider: str = field(default_factory=lambda: os.getenv("EMAIL_PROVIDER", "none").lower())
     resend_api_key: str = field(default_factory=lambda: os.getenv("RESEND_API_KEY", ""))
     email_from_address: str = field(
-        default_factory=lambda: os.getenv("EMAIL_FROM_ADDRESS", "certificates@owliflow.app")
+        default_factory=lambda: os.getenv("EMAIL_FROM_ADDRESS", "certificates@veridox.app")
     )
     email_from_name: str = field(
-        default_factory=lambda: os.getenv("EMAIL_FROM_NAME", "Owliflow Certificates")
+        default_factory=lambda: os.getenv("EMAIL_FROM_NAME", "VeridOxx Certificates")
     )
     aws_ses_region: str = field(default_factory=lambda: os.getenv("AWS_SES_REGION", ""))
     aws_access_key_id: str = field(default_factory=lambda: os.getenv("AWS_ACCESS_KEY_ID", ""))
     aws_secret_access_key: str = field(default_factory=lambda: os.getenv("AWS_SECRET_ACCESS_KEY", ""))
 
     session_cookie_name: str = field(
-        default_factory=lambda: os.getenv("SESSION_COOKIE_NAME", "owliflow_session")
+        default_factory=lambda: os.getenv("SESSION_COOKIE_NAME", "veridox_session")
     )
     session_cookie_secure: bool = field(default_factory=lambda: _env_bool("SESSION_COOKIE_SECURE", False))
     csrf_cookie_name: str = field(
-        default_factory=lambda: os.getenv("CSRF_COOKIE_NAME", "owliflow_csrf")
+        default_factory=lambda: os.getenv("CSRF_COOKIE_NAME", "veridox_csrf")
     )
     session_ttl_days: int = field(default_factory=lambda: _env_int("SESSION_TTL_DAYS", 7))
     max_import_file_mb: int = field(default_factory=lambda: _env_int("MAX_IMPORT_FILE_MB", 25))
