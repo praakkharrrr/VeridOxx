@@ -13,7 +13,7 @@
   </p>
 
   <p>
-    <a href="https://owliflow.vercel.app"><strong>Live App</strong></a> ·
+    <a href="https://veridoxx.vercel.app"><strong>Live App</strong></a> ·
     <a href="https://owliflow.onrender.com"><strong>Backend API</strong></a> ·
     <a href="https://owliflow.onrender.com/docs"><strong>API Docs (Swagger)</strong></a> ·
     <a href="https://owliflow.onrender.com/api/health"><strong>Health Check</strong></a> ·
